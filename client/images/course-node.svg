@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#312e81"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#g1)"/>
+  <circle cx="680" cy="90" r="140" fill="#818cf8" opacity="0.18"/>
+  <circle cx="120" cy="390" r="120" fill="#10b981" opacity="0.16"/>
+  <rect x="64" y="64" width="140" height="34" rx="17" fill="#ffffff" opacity="0.18"/>
+  <text x="134" y="86" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="14" font-weight="600">WEB BACKEND</text>
+  <text x="64" y="210" fill="#ffffff" font-family="system-ui, sans-serif" font-size="42" font-weight="700">Node.js &amp; MongoDB</text>
+  <text x="64" y="255" fill="#e0e7ff" font-family="system-ui, sans-serif" font-size="22">REST APIs • JWT Auth • Express</text>
+</svg>

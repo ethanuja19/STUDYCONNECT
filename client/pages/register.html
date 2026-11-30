@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register &mdash; SkillConnect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="/css/styles.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="navbar-root"></div>
+
+    <main class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+          <div class="stat-card p-4 p-md-5 shadow-sm">
+            <h1 class="h3 fw-bold mb-1">Create your SkillConnect account</h1>
+            <p class="text-muted small mb-4">Join as a learner to subscribe to courses, or as a creator to publish your own.</p>
+
+            <div id="registerAlert"></div>
+
+            <form id="registerForm" novalidate>
+              <div class="mb-3">
+                <label for="name" class="form-label fw-semibold small">Full Name</label>
+                <input type="text" id="name" class="form-control" required minlength="2" placeholder="Jordan Lee" />
+                <div class="invalid-feedback">Please enter your full name (at least 2 characters).</div>
+              </div>
+              <div class="mb-3">
+                <label for="email" class="form-label fw-semibold small">Email Address</label>
+                <input type="email" id="email" class="form-control" required placeholder="you@example.com" />
+                <div class="invalid-feedback">Please enter a valid email address.</div>
+              </div>
+              <div class="mb-3">
+                <label for="password" class="form-label fw-semibold small">Password</label>
+                <input type="password" id="password" class="form-control" required minlength="6" placeholder="At least 6 characters" />
+                <div class="invalid-feedback">Password must be at least 6 characters.</div>
+              </div>
+              <div class="mb-3">
+                <label for="role" class="form-label fw-semibold small">Account Role</label>
+                <select id="role" class="form-select">
+                  <option value="learner">Learner &mdash; Discover and subscribe to courses</option>
+                  <option value="creator">Creator &mdash; Publish courses and share previews</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label for="skills" class="form-label fw-semibold small">Skills / Interests (comma-separated, optional)</label>
+                <input type="text" id="skills" class="form-control" placeholder="JavaScript, UI Design, Python" />
+              </div>
+              <div class="mb-4">
+                <label for="bio" class="form-label fw-semibold small">Short Bio (optional)</label>
+                <textarea id="bio" class="form-control" rows="2" maxlength="500" placeholder="Tell learners or creators a bit about yourself..."></textarea>
+              </div>
+              <button type="submit" id="registerSubmitBtn" class="btn btn-primary w-100 py-2 fw-semibold">
+                Create Account
+              </button>
+            </form>
+
+            <p class="text-center text-muted small mt-4 mb-0">
+              Already have an account? <a href="/pages/login.html" class="fw-semibold text-decoration-none">Log in</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="footer-root"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="/js/register.js"></script>
+  </body>
+</html>

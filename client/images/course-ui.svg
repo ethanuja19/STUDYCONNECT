@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#g2)"/>
+  <rect x="520" y="60" width="220" height="220" rx="28" fill="#ffffff" opacity="0.14"/>
+  <circle cx="130" cy="360" r="110" fill="#a7f3d0" opacity="0.18"/>
+  <rect x="64" y="64" width="140" height="34" rx="17" fill="#ffffff" opacity="0.2"/>
+  <text x="134" y="86" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="14" font-weight="600">UI / UX DESIGN</text>
+  <text x="64" y="210" fill="#ffffff" font-family="system-ui, sans-serif" font-size="42" font-weight="700">Modern UI Engineering</text>
+  <text x="64" y="255" fill="#d1fae5" font-family="system-ui, sans-serif" font-size="22">Bootstrap 5 • Responsive Systems</text>
+</svg>

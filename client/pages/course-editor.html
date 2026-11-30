@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Course Editor &mdash; SkillConnect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="/css/styles.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="navbar-root"></div>
+
+    <main class="container py-4">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+        <div>
+          <a href="/pages/creator-dashboard.html" class="small text-decoration-none"><i class="bi bi-arrow-left me-1"></i>Back to Creator Studio</a>
+          <h1 class="h2 fw-bold mt-1 mb-0" id="editorHeading">Create New Course</h1>
+        </div>
+        <div id="editorTopActions" class="d-flex gap-2"></div>
+      </div>
+
+      <div id="editorAlert"></div>
+
+      <!-- Course Metadata Form -->
+      <div class="stat-card p-4 mb-4">
+        <h2 class="h5 fw-bold mb-3">Course Details &amp; Pricing</h2>
+        <form id="courseForm" novalidate>
+          <div class="row g-3">
+            <div class="col-md-8">
+              <label for="title" class="form-label small fw-semibold">Course Title</label>
+              <input type="text" id="title" class="form-control" required minlength="3" placeholder="e.g., Full-Stack Express & MongoDB" />
+            </div>
+            <div class="col-md-4">
+              <label for="category" class="form-label small fw-semibold">Category</label>
+              <input type="text" id="category" class="form-control" required placeholder="Web Development, Design, Data..." />
+            </div>
+            <div class="col-12">
+              <label for="shortDescription" class="form-label small fw-semibold">Short Description</label>
+              <input type="text" id="shortDescription" class="form-control" required maxlength="260" placeholder="One-sentence hook shown on course cards" />
+            </div>
+            <div class="col-12">
+              <label for="description" class="form-label small fw-semibold">Full Description</label>
+              <textarea id="description" class="form-control" rows="4" required placeholder="Explain what learners will build and master..."></textarea>
+            </div>
+
+            <div class="col-md-4">
+              <label for="skillLevel" class="form-label small fw-semibold">Skill Level</label>
+              <select id="skillLevel" class="form-select">
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label for="subscriptionPrice" class="form-label small fw-semibold">Subscription Price (USD)</label>
+              <input type="number" id="subscriptionPrice" class="form-control" required min="0" step="0.01" value="19" />
+            </div>
+            <div class="col-md-4">
+              <label for="billingPeriod" class="form-label small fw-semibold">Billing Period</label>
+              <select id="billingPeriod" class="form-select">
+                <option value="monthly">Monthly</option>
+                <option value="quarterly">Quarterly</option>
+                <option value="yearly">Yearly</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label for="thumbnail" class="form-label small fw-semibold">Thumbnail Image URL (optional)</label>
+              <input type="text" id="thumbnail" class="form-control" placeholder="/images/course-default.svg or https://..." />
+            </div>
+            <div class="col-md-6">
+              <label for="thumbnailFile" class="form-label small fw-semibold">Or Upload Thumbnail Image (JPG/PNG/WebP)</label>
+              <input type="file" id="thumbnailFile" class="form-control" accept="image/*" />
+            </div>
+
+            <div class="col-md-6">
+              <label for="learningOutcomes" class="form-label small fw-semibold">Learning Outcomes (one per line)</label>
+              <textarea id="learningOutcomes" class="form-control" rows="3" placeholder="Build REST APIs&#10;Secure routes with JWT"></textarea>
+            </div>
+            <div class="col-md-6">
+              <label for="requirements" class="form-label small fw-semibold">Requirements (one per line)</label>
+              <textarea id="requirements" class="form-control" rows="3" placeholder="Basic JavaScript knowledge&#10;Node.js installed"></textarea>
+            </div>
+
+            <div class="col-md-4">
+              <label for="status" class="form-label small fw-semibold">Status</label>
+              <select id="status" class="form-select">
+                <option value="Draft">Draft</option>
+                <option value="Published">Published</option>
+                <option value="Unpublished">Unpublished</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mt-4 d-flex gap-2">
+            <button type="submit" id="saveCourseBtn" class="btn btn-primary px-4">Save Course</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Curriculum Builder (visible after course exists) -->
+      <div id="curriculumBuilderCard" class="stat-card p-4 d-none">
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
+          <div>
+            <h2 class="h5 fw-bold mb-1">Curriculum: Sections &amp; Lessons</h2>
+            <p class="text-muted small mb-0">Mark at least one lesson as a <strong>Free Preview</strong> so learners can sample your course.</p>
+          </div>
+          <button type="button" id="addSectionBtn" class="btn btn-outline-primary btn-sm">
+            <i class="bi bi-folder-plus me-1"></i>Add Section
+          </button>
+        </div>
+
+        <div id="sectionsContainer" class="d-grid gap-3"></div>
+      </div>
+    </main>
+
+    <!-- Section Modal -->
+    <div class="modal fade" id="sectionModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <form id="sectionForm">
+            <div class="modal-header">
+              <h5 class="modal-title fw-bold" id="sectionModalTitle">Add Section</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <input type="hidden" id="editingSectionId" />
+              <div class="mb-3">
+                <label for="sectionTitleInput" class="form-label small fw-semibold">Section Title</label>
+                <input type="text" id="sectionTitleInput" class="form-control" required placeholder="e.g., Module 1: Getting Started" />
+              </div>
+              <div>
+                <label for="sectionOrderInput" class="form-label small fw-semibold">Order</label>
+                <input type="number" id="sectionOrderInput" class="form-control" min="0" value="0" />
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-primary">Save Section</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lesson Modal -->
+    <div class="modal fade" id="lessonModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+          <form id="lessonForm">
+            <div class="modal-header">
+              <h5 class="modal-title fw-bold" id="lessonModalTitle">Add Lesson</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <input type="hidden" id="lessonSectionId" />
+              <input type="hidden" id="editingLessonId" />
+              <div class="row g-3">
+                <div class="col-md-8">
+                  <label for="lessonTitle" class="form-label small fw-semibold">Lesson Title</label>
+                  <input type="text" id="lessonTitle" class="form-control" required />
+                </div>
+                <div class="col-md-4">
+                  <label for="lessonDuration" class="form-label small fw-semibold">Duration (minutes)</label>
+                  <input type="number" id="lessonDuration" class="form-control" min="0" value="10" />
+                </div>
+                <div class="col-md-6">
+                  <label for="lessonContentType" class="form-label small fw-semibold">Content Type</label>
+                  <select id="lessonContentType" class="form-select">
+                    <option value="mixed">Mixed (Video + Text + Resources)</option>
+                    <option value="video">Video</option>
+                    <option value="text">Text Article</option>
+                  </select>
+                </div>
+                <div class="col-md-6 d-flex align-items-end">
+                  <div class="form-check form-switch mb-2">
+                    <input class="form-check-input" type="checkbox" id="lessonFreePreview" />
+                    <label class="form-check-label fw-semibold small" for="lessonFreePreview">
+                      Free Preview (Publicly accessible without subscription)
+                    </label>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <label for="lessonVideoUrl" class="form-label small fw-semibold">Video URL (YouTube, MP4, or external link)</label>
+                  <input type="url" id="lessonVideoUrl" class="form-control" placeholder="https://www.youtube.com/watch?v=..." />
+                </div>
+                <div class="col-12">
+                  <label for="lessonTextContent" class="form-label small fw-semibold">Lesson Text / Notes</label>
+                  <textarea id="lessonTextContent" class="form-control" rows="4" placeholder="Write lesson walkthrough, key takeaways, or code notes..."></textarea>
+                </div>
+                <div class="col-12">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <label class="form-label small fw-semibold mb-0">Resource Links</label>
+                    <button type="button" id="addResourceLinkBtn" class="btn btn-outline-secondary btn-sm">+ Add Link</button>
+                  </div>
+                  <div id="resourceLinksContainer" class="d-grid gap-2"></div>
+                </div>
+                <div class="col-12 d-none" id="lessonAttachmentSection">
+                  <label for="lessonAttachmentFile" class="form-label small fw-semibold">Attach Downloadable File (optional, max 20MB)</label>
+                  <div class="input-group input-group-sm">
+                    <input type="file" id="lessonAttachmentFile" class="form-control" />
+                    <button type="button" id="uploadAttachmentBtn" class="btn btn-outline-primary">Upload File</button>
+                  </div>
+                  <div id="existingFilesList" class="small text-muted mt-2"></div>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-primary">Save Lesson</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div id="footer-root"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="/js/course-editor.js"></script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="g3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#g3)"/>
+  <rect x="540" y="260" width="36" height="120" rx="8" fill="#38bdf8" opacity="0.35"/>
+  <rect x="596" y="200" width="36" height="180" rx="8" fill="#38bdf8" opacity="0.45"/>
+  <rect x="652" y="140" width="36" height="240" rx="8" fill="#38bdf8" opacity="0.6"/>
+  <rect x="64" y="64" width="140" height="34" rx="17" fill="#ffffff" opacity="0.18"/>
+  <text x="134" y="86" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="14" font-weight="600">DATA SCIENCE</text>
+  <text x="64" y="210" fill="#ffffff" font-family="system-ui, sans-serif" font-size="42" font-weight="700">Python Data Analysis</text>
+  <text x="64" y="255" fill="#e0f2fe" font-family="system-ui, sans-serif" font-size="22">Workflows • Metrics • Storytelling</text>
+</svg>

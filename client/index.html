@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkillConnect &mdash; Learn From Creators, Preview Before You Subscribe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="/css/styles.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="navbar-root"></div>
+
+    <main class="container py-4">
+      <!-- Hero Section -->
+      <section class="hero-section p-4 p-md-5 mb-5 shadow-sm">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <span class="badge bg-success bg-opacity-25 text-white border border-light border-opacity-25 mb-3 px-3 py-2">
+              <i class="bi bi-stars me-1"></i>Creator-Led Learning Platform
+            </span>
+            <h1 class="display-5 fw-bold mb-3">
+              Try Free Previews. Subscribe Only When You're Ready to Dive Deeper.
+            </h1>
+            <p class="lead text-light text-opacity-75 mb-4">
+              SkillConnect connects curious learners with independent creators. Watch free preview lessons right away, then unlock full curricula, downloadable resources, and progress tracking with flexible subscriptions.
+            </p>
+            <form id="homeSearchForm" class="d-flex flex-column flex-sm-row gap-2 mb-4" style="max-width: 600px;">
+              <input
+                type="search"
+                id="homeSearchInput"
+                class="form-control form-control-lg"
+                placeholder="Search by course title, creator, or skill (e.g., Node.js, UI)..."
+                aria-label="Search courses"
+              />
+              <button type="submit" class="btn btn-light btn-lg fw-semibold px-4 text-primary-custom">
+                <i class="bi bi-search me-1"></i>Explore
+              </button>
+            </form>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="/pages/courses.html" class="btn btn-primary btn-lg px-4">Browse All Courses</a>
+              <a href="/pages/register.html?role=creator" class="btn btn-outline-light btn-lg px-4">Start Teaching on SkillConnect</a>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="bg-white bg-opacity-10 border border-light border-opacity-25 rounded-4 p-4">
+              <h5 class="fw-bold mb-3"><i class="bi bi-check2-circle me-2 text-success"></i>How SkillConnect Works</h5>
+              <ul class="list-unstyled mb-0 d-grid gap-3 small text-light text-opacity-90">
+                <li><strong>1. Preview Freely:</strong> Every course offers public preview lessons with zero signup required.</li>
+                <li><strong>2. Subscribe Simply:</strong> Unlock all lessons, videos, links, and progress tracking per course.</li>
+                <li><strong>3. Teach &amp; Earn:</strong> Creators publish structured courses and track subscriber engagement.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Popular Categories -->
+      <section class="mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <h2 class="h4 fw-bold mb-1">Popular Categories</h2>
+            <p class="text-muted small mb-0">Jump straight into topics creators are teaching today</p>
+          </div>
+          <a href="/pages/courses.html" class="btn btn-sm btn-outline-primary">View All</a>
+        </div>
+        <div id="categoriesContainer" class="row g-3">
+          <div class="col-12 text-center py-4 text-muted">Loading categories...</div>
+        </div>
+      </section>
+
+      <!-- Featured Courses -->
+      <section class="mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <h2 class="h4 fw-bold mb-1">Featured Courses</h2>
+            <p class="text-muted small mb-0">Hand-picked courses with high-impact free previews</p>
+          </div>
+          <a href="/pages/courses.html?sort=rating" class="btn btn-sm btn-outline-primary">Top Rated</a>
+        </div>
+        <div id="featuredCoursesContainer" class="row g-4">
+          <div class="col-12 text-center py-5">
+            <div class="spinner-border text-primary" role="status"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recently Published Courses -->
+      <section class="mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <h2 class="h4 fw-bold mb-1">Recently Published</h2>
+            <p class="text-muted small mb-0">Freshly released courses from SkillConnect creators</p>
+          </div>
+          <a href="/pages/courses.html?sort=newest" class="btn btn-sm btn-outline-primary">See Newest</a>
+        </div>
+        <div id="recentCoursesContainer" class="row g-4">
+          <div class="col-12 text-center py-5">
+            <div class="spinner-border text-primary" role="status"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dual CTA Banner -->
+      <section class="row g-4 mt-2">
+        <div class="col-md-6">
+          <div class="stat-card p-4 h-100 d-flex flex-column">
+            <span class="badge text-bg-primary align-self-start mb-2">For Learners</span>
+            <h3 class="h5 fw-bold">Build real skills at your own pace</h3>
+            <p class="text-muted small mb-4">
+              Track completed lessons, write course reviews, and manage your subscriptions transparently anytime.
+            </p>
+            <a href="/pages/register.html?role=learner" class="btn btn-outline-primary mt-auto align-self-start">Create Learner Account</a>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="stat-card p-4 h-100 d-flex flex-column">
+            <span class="badge text-bg-success align-self-start mb-2">For Creators</span>
+            <h3 class="h5 fw-bold">Publish structured courses in minutes</h3>
+            <p class="text-muted small mb-4">
+              Organize sections, share free preview lessons to attract learners, and offer subscriber-only content.
+            </p>
+            <a href="/pages/register.html?role=creator" class="btn btn-primary mt-auto align-self-start">Become a Creator</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="footer-root"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="/js/home.js"></script>
+  </body>
+</html>

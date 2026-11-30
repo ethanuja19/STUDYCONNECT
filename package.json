@@ -1,0 +1,15 @@
+{
+  "name": "skillconnect",
+  "version": "1.0.0",
+  "description": "SkillConnect full-stack learning platform organized into separate client and server applications",
+  "private": true,
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "start:server": "npm --prefix server start",
+    "dev:server": "npm --prefix server run dev",
+    "start:client": "npm --prefix client start",
+    "seed": "npm --prefix server run seed",
+    "start": "node start-dev.js"
+  },
+  "license": "MIT"
+}

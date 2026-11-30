@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="g4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c2d12"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#g4)"/>
+  <circle cx="670" cy="340" r="150" fill="#fed7aa" opacity="0.16"/>
+  <rect x="64" y="64" width="156" height="34" rx="17" fill="#ffffff" opacity="0.18"/>
+  <text x="142" y="86" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="14" font-weight="600">CLOUD &amp; DEVOPS</text>
+  <text x="64" y="210" fill="#ffffff" font-family="system-ui, sans-serif" font-size="42" font-weight="700">Docker &amp; Cloud</text>
+  <text x="64" y="255" fill="#ffedd5" font-family="system-ui, sans-serif" font-size="22">Containers • Compose • Production</text>
+</svg>
