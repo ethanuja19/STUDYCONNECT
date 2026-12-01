@@ -18,9 +18,18 @@ async function initCoursesPage() {
 
   const params = new URLSearchParams(window.location.search);
   if (params.get('search')) searchInput.value = params.get('search');
-  if (params.get('category')) categorySelect.value = params.get('category');
-  if (params.get('skillLevel')) levelSelect.value = params.get('skillLevel');
-  if (params.get('sort')) sortSelect.value = params.get('sort');
+  const catParam = params.get('category');
+  if (catParam && [...categorySelect.options].some((o) => o.value === catParam)) {
+    categorySelect.value = catParam;
+  }
+  const levelParam = params.get('skillLevel');
+  if (levelParam && [...levelSelect.options].some((o) => o.value === levelParam)) {
+    levelSelect.value = levelParam;
+  }
+  const sortParam = params.get('sort');
+  if (sortParam && [...sortSelect.options].some((o) => o.value === sortParam)) {
+    sortSelect.value = sortParam;
+  }
 
   document.getElementById('filterForm').addEventListener('submit', (e) => {
     e.preventDefault();

@@ -1,6 +1,6 @@
-# SkillConnect Learning Platform
+# StudyConnect Learning Platform
 
-SkillConnect is a full-stack learning platform organized into separate **client** (`http://localhost:3000`) and **server** (`http://localhost:5000`) applications. Creators publish structured courses with free preview lessons, and learners subscribe to unlock full curricula, downloadable resources, progress tracking, and reviews.
+StudyConnect is a full-stack learning platform organized into separate **client** (`http://localhost:3000`) and **server** (`http://localhost:5000`) applications. Creators publish structured courses with free preview lessons, and learners subscribe to unlock full curricula, downloadable resources, progress tracking, and reviews.
 
 ---
 
@@ -12,7 +12,7 @@ SkillConnect is a full-stack learning platform organized into separate **client*
 - **Course Detail & Content Gating:** Public course overview and free preview lessons. Subscriber-only lessons (text, video URLs, resource links, and downloadable file attachments) are strictly protected on the backend via active-subscription and ownership checks.
 - **Creator Studio:** Create, edit, publish/unpublish, and delete courses; build sections and lessons; upload course thumbnails and lesson attachments; toggle free preview status; view subscriber counts and lesson completion engagement.
 - **Subscriptions & Payments:**
-  - **Local Mock Checkout (Default):** When no external payment credentials are configured, SkillConnect runs a clearly labeled development mock checkout that activates local subscriptions without processing real payments or storing card details.
+  - **Local Mock Checkout (Default):** When no external payment credentials are configured, StudyConnect runs a clearly labeled development mock checkout that activates local subscriptions without processing real payments or storing card details.
   - **Stripe Test Mode (Optional):** Set `PAYMENT_PROVIDER_SECRET_KEY` (and optionally `PAYMENT_PROVIDER_WEBHOOK_SECRET`) to switch to Stripe Test Mode Checkout.
 - **Learner Dashboard:** Track active subscriptions, courses in progress with completion percentages, recently viewed courses, and recommended courses.
 - **Reviews & Ratings:** Subscribed learners can rate (1–5 stars), review, edit, and delete their own reviews; course average ratings recalculate automatically.
@@ -205,7 +205,7 @@ PAYMENT_PROVIDER_WEBHOOK_SECRET=
 
 ## Payments: Mock Checkout vs. Stripe Test Mode
 
-- **Mock Checkout (Default):** When `PAYMENT_PROVIDER_SECRET_KEY` is empty, subscribing to a course uses SkillConnect's clearly labeled **Local Development Mock Checkout**. It creates an active development subscription in MongoDB (`paymentProvider: "mock"`) without processing real money or collecting card details.
+- **Mock Checkout (Default):** When `PAYMENT_PROVIDER_SECRET_KEY` is empty, subscribing to a course uses StudyConnect's clearly labeled **Local Development Mock Checkout**. It creates an active development subscription in MongoDB (`paymentProvider: "mock"`) without processing real money or collecting card details.
 - **Stripe Test Mode (Needs External Payment Credentials):**
   1. Set `PAYMENT_PROVIDER_SECRET_KEY=sk_test_...` in `server/.env`.
   2. Optionally set `PAYMENT_PROVIDER_WEBHOOK_SECRET=whsec_...` for webhook verification at `POST /api/subscriptions/webhook`.

@@ -21,6 +21,16 @@ const MIME_TYPES = {
 
 const server = http.createServer((req, res) => {
   const urlPath = (req.url || '/').split('?')[0];
+
+  if (urlPath === '/js/runtime-config.js') {
+    const apiUrl = (process.env.API_URL || '').replace(/\/$/, '');
+    res.writeHead(200, {
+      'Content-Type': 'application/javascript; charset=utf-8',
+      'Cache-Control': 'no-store',
+    });
+    return res.end(`export const RUNTIME_API_URL = ${JSON.stringify(apiUrl)};\n`);
+  }
+
   const safeRelative = path.normalize(urlPath).replace(/^(\.\.[/\\])+/, '');
   let filePath = path.join(ROOT_DIR, safeRelative === '/' ? 'index.html' : safeRelative);
 
@@ -47,5 +57,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`SkillConnect client running at http://localhost:${PORT}`);
+  console.log(`StudyConnect client running at http://localhost:${PORT}`);
 });

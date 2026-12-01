@@ -119,7 +119,7 @@ export function renderNavbar(activePage = '', userOverride = undefined) {
       <div class="container py-1">
         <a class="navbar-brand d-flex align-items-center gap-2 text-dark" href="/index.html">
           <span class="badge bg-primary rounded-3 p-2"><i class="bi bi-mortarboard-fill"></i></span>
-          <span>SkillConnect</span>
+          <span>StudyConnect</span>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
@@ -149,7 +149,7 @@ export function renderFooter() {
     <footer class="sc-footer py-4 mt-5">
       <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
         <div class="text-muted small">
-          <strong class="text-dark">SkillConnect</strong> &mdash; Share knowledge, preview lessons freely, and subscribe to learn deeper.
+          <strong class="text-dark">StudyConnect</strong> &mdash; Share knowledge, preview lessons freely, and subscribe to learn deeper.
         </div>
         <div class="d-flex gap-3 small">
           <a href="/pages/courses.html" class="text-decoration-none text-muted">Browse Courses</a>
@@ -163,7 +163,7 @@ export function renderFooter() {
 
 export function renderCourseCard(course) {
   const thumb = resolveAssetUrl(course.thumbnail);
-  const creatorName = course.createdBy?.name || 'SkillConnect Creator';
+  const creatorName = course.createdBy?.name || 'StudyConnect Creator';
   const ratingHtml =
     course.reviewCount > 0
       ? `<span class="text-warning small fw-semibold"><i class="bi bi-star-fill me-1"></i>${Number(course.averageRating).toFixed(1)} <span class="text-muted fw-normal">(${course.reviewCount})</span></span>`

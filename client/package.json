@@ -1,7 +1,7 @@
 {
-  "name": "skillconnect-client",
+  "name": "studyconnect-client",
   "version": "1.0.0",
-  "description": "SkillConnect frontend client (HTML, CSS, Bootstrap 5, JavaScript)",
+  "description": "StudyConnect frontend client (HTML, CSS, Bootstrap 5, JavaScript)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

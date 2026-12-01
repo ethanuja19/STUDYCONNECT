@@ -13,8 +13,13 @@ const { progressRouter, reviewRouter, adminRouter } = require('./routes/miscRout
 
 const app = express();
 
+const configuredClientOrigins = String(config.clientUrl || '')
+  .split(',')
+  .map((u) => u.trim().replace(/\/$/, ''))
+  .filter(Boolean);
+
 const allowedOrigins = [
-  config.clientUrl,
+  ...configuredClientOrigins,
   'http://localhost:3000',
   'http://127.0.0.1:3000',
   'http://localhost:5500',
@@ -26,7 +31,11 @@ const allowedOrigins = [
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (
+        !origin ||
+        allowedOrigins.includes(origin) ||
+        (config.nodeEnv !== 'production' && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin))
+      ) {
         return callback(null, true);
       }
       return callback(new Error(`Origin ${origin} not allowed by CORS`));
@@ -40,7 +49,7 @@ app.post(
   '/api/subscriptions/webhook',
   express.raw({ type: 'application/json' }),
   (req, _res, next) => {
-    req.rawBody = req.body.toString('utf8');
+    req.rawBody = Buffer.isBuffer(req.body) ? req.body.toString('utf8') : '';
     next();
   },
   subscriptionController.handleStripeWebhook
@@ -52,7 +61,7 @@ app.use(express.urlencoded({ extended: true, limit: '2mb' }));
 // Root & Health Check
 app.get('/', (_req, res) => {
   res.status(200).json({
-    service: 'SkillConnect REST API Server',
+    service: 'StudyConnect REST API Server',
     status: 'ok',
     clientUrl: config.clientUrl,
     health: '/api/health',
@@ -60,7 +69,7 @@ app.get('/', (_req, res) => {
 });
 
 app.get('/api/health', (_req, res) => {
-  res.status(200).json({ status: 'ok', service: 'SkillConnect API' });
+  res.status(200).json({ status: 'ok', service: 'StudyConnect API' });
 });
 
 // API Routes

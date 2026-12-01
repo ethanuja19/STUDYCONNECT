@@ -89,6 +89,7 @@ function setupCourseForm() {
           method: 'PUT',
           body: formData,
         });
+        fileInput.value = '';
         showToast('Course details updated!');
         await loadExistingCourse();
       } else {
@@ -96,6 +97,7 @@ function setupCourseForm() {
           method: 'POST',
           body: formData,
         });
+        fileInput.value = '';
         courseId = res.course._id;
         window.history.replaceState({}, '', `/pages/course-editor.html?id=${encodeURIComponent(courseId)}`);
         showToast('Course created! Now add sections and lessons below.');
@@ -219,7 +221,7 @@ function setupSectionAndLessonForms() {
         });
         showToast('Section added.');
       }
-      window.bootstrap.Modal.getInstance(document.getElementById('sectionModal')).hide();
+      window.bootstrap.Modal.getOrCreateInstance(document.getElementById('sectionModal')).hide();
       await loadExistingCourse();
     } catch (err) {
       showToast(err.message, 'danger');
@@ -266,7 +268,7 @@ function setupSectionAndLessonForms() {
         );
         showToast('Lesson added.');
       }
-      window.bootstrap.Modal.getInstance(document.getElementById('lessonModal')).hide();
+      window.bootstrap.Modal.getOrCreateInstance(document.getElementById('lessonModal')).hide();
       await loadExistingCourse();
     } catch (err) {
       showToast(err.message, 'danger');
@@ -304,7 +306,7 @@ function openSectionModal(sectionId, title, order) {
   document.getElementById('sectionTitleInput').value = title || '';
   document.getElementById('sectionOrderInput').value = order ?? 0;
   document.getElementById('sectionModalTitle').textContent = sectionId ? 'Edit Section' : 'Add Section';
-  new window.bootstrap.Modal(document.getElementById('sectionModal')).show();
+  window.bootstrap.Modal.getOrCreateInstance(document.getElementById('sectionModal')).show();
 }
 
 function openLessonModal(sectionId, lessonId) {
@@ -342,10 +344,7 @@ function openLessonModal(sectionId, lessonId) {
     attachmentSec.classList.add('d-none');
   }
 
-  const existingModal = window.bootstrap.Modal.getInstance(document.getElementById('lessonModal'));
-  if (!existingModal) {
-    new window.bootstrap.Modal(document.getElementById('lessonModal')).show();
-  }
+  window.bootstrap.Modal.getOrCreateInstance(document.getElementById('lessonModal')).show();
 }
 
 function addResourceLinkRow(label, url) {

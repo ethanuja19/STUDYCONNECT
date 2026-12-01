@@ -41,7 +41,7 @@ async function createCheckoutSession({ user, course, successUrl, cancelUrl }) {
     String(intervalConfig.interval_count)
   );
 
-  const response = await fetch('https://api.stripe.com/v1/checkout/sessions', {
+  const response = await fetch('https://studyconnect-backend-wyh2.onrender.com', {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${config.paymentSecretKey}`,

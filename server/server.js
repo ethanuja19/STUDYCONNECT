@@ -6,7 +6,7 @@ async function startServer() {
   try {
     await connectDB();
     app.listen(config.port, () => {
-      console.log(`SkillConnect server running at http://localhost:${config.port}`);
+      console.log(`StudyConnect server running at http://localhost:${config.port}`);
       console.log(
         config.paymentSecretKey
           ? 'Payment mode: Stripe Test Mode configured.'

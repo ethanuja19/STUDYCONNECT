@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: studyconnect-server
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: MONGODB_URI
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      - key: PAYMENT_PROVIDER_SECRET_KEY
+        sync: false
+      - key: PAYMENT_PROVIDER_WEBHOOK_SECRET
+        sync: false
+
+  - type: web
+    name: studyconnect-client
+    runtime: node
+    plan: free
+    rootDir: client
+    buildCommand: echo "No build step required for static client"
+    startCommand: npm start
+    healthCheckPath: /index.html
+    envVars:
+      - key: API_URL
+        sync: false

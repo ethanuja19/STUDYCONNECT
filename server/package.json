@@ -1,7 +1,7 @@
 {
-  "name": "skillconnect-server",
+  "name": "studyconnect-server",
   "version": "1.0.0",
-  "description": "SkillConnect REST API backend (Node.js, Express.js, MongoDB, Mongoose, JWT)",
+  "description": "StudyConnect REST API backend (Node.js, Express.js, MongoDB, Mongoose, JWT)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

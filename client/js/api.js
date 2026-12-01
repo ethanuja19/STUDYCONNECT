@@ -1,9 +1,15 @@
+import { RUNTIME_API_URL } from './runtime-config.js';
+
 const TOKEN_KEY = 'sc_token';
 const USER_KEY = 'sc_user';
 
 const defaultHost = window.location.hostname === '127.0.0.1' ? '127.0.0.1' : 'localhost';
-export const API_BASE_URL =
-  window.SKILLCONNECT_API_URL || `http://${defaultHost}:5000`;
+export const API_BASE_URL = (
+  RUNTIME_API_URL ||
+  window.STUDYCONNECT_API_URL ||
+  window.SKILLCONNECT_API_URL ||
+  `http://${defaultHost}:5000`
+).replace(/\/$/, '');
 
 export function resolveAssetUrl(url) {
   if (!url) return '/images/course-default.svg';

@@ -112,7 +112,7 @@ function findFirstSelectableLesson() {
 }
 
 function renderCourseHeader() {
-  document.title = `${currentCourse.title} — SkillConnect`;
+  document.title = `${currentCourse.title} — StudyConnect`;
   document.getElementById('courseCategoryBadge').textContent = currentCourse.category;
   document.getElementById('courseLevelBadge').textContent = currentCourse.skillLevel;
 
@@ -633,7 +633,7 @@ function setupModalsAndForms() {
       window.location.href = `/pages/login.html?next=${nextUrl}`;
       return;
     }
-    const modal = new window.bootstrap.Modal(document.getElementById('reportModal'));
+    const modal = window.bootstrap.Modal.getOrCreateInstance(document.getElementById('reportModal'));
     modal.show();
   };
 
@@ -647,7 +647,7 @@ function setupModalsAndForms() {
           details: document.getElementById('reportDetails').value.trim(),
         },
       });
-      window.bootstrap.Modal.getInstance(document.getElementById('reportModal')).hide();
+      window.bootstrap.Modal.getOrCreateInstance(document.getElementById('reportModal')).hide();
       document.getElementById('reportForm').reset();
       showToast(res.message);
     } catch (err) {
@@ -711,7 +711,7 @@ function openCheckoutModal() {
   );
   document.getElementById('checkoutPlanPeriod').textContent = currentCourse.billingPeriod;
 
-  const modal = new window.bootstrap.Modal(document.getElementById('checkoutModal'));
+  const modal = window.bootstrap.Modal.getOrCreateInstance(document.getElementById('checkoutModal'));
   modal.show();
 }
 
@@ -730,8 +730,8 @@ async function handleSubscribeSubmit() {
       return;
     }
 
-    const modal = window.bootstrap.Modal.getInstance(document.getElementById('checkoutModal'));
-    if (modal) modal.hide();
+    const modal = window.bootstrap.Modal.getOrCreateInstance(document.getElementById('checkoutModal'));
+    modal.hide();
 
     showToast(res.message);
     await loadCourse();

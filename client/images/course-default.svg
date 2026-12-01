@@ -7,6 +7,6 @@
   </defs>
   <rect width="800" height="450" fill="url(#g5)"/>
   <circle cx="650" cy="110" r="130" fill="#ffffff" opacity="0.1"/>
-  <text x="64" y="215" fill="#ffffff" font-family="system-ui, sans-serif" font-size="44" font-weight="700">SkillConnect</text>
+  <text x="64" y="215" fill="#ffffff" font-family="system-ui, sans-serif" font-size="44" font-weight="700">StudyConnect</text>
   <text x="64" y="260" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="22">Creator-Led Learning</text>
 </svg>

@@ -12,7 +12,7 @@ const { recalculateCourseStats, calculateNextBillingDate } = require('../service
 async function seedDatabase() {
   await connectDB(config.mongodbUri);
 
-  console.log('Clearing existing SkillConnect collections...');
+  console.log('Clearing existing StudyConnect collections...');
   await Promise.all([
     User.deleteMany({}),
     Course.deleteMany({}),
@@ -57,7 +57,7 @@ async function seedDatabase() {
       skills: ['UI/UX Design', 'Bootstrap', 'Python', 'Data Visualization'],
     },
     {
-      name: 'SkillConnect Admin',
+      name: 'StudyConnect Admin',
       email: 'admin@skillconnect.dev',
       password: 'Admin123!',
       role: 'admin',
